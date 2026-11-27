@@ -1,4 +1,9 @@
 #!/bin/bash
 echo "=== $(date) ==="
 curl -I -s http://localhost | head -n 1
-systemctl is-active nginx
+STATUS=$(systemctl is-active nginx)
+echo "$STATUS"
+if [ "$STATUS" != "active" ]; then
+  echo "[ALERT] nginx is $STATUS, trying restart"
+  systemctl restart nginx
+fi
