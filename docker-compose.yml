@@ -1,0 +1,7 @@
+services:
+ web:
+  image: my-devops-nginx:v4.0
+  container_name: custom-nginx
+  ports:
+   - "8082:80"
+  restart: unless-stopped
