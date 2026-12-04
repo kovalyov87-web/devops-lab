@@ -10,11 +10,11 @@ jobs:
  validate:
   runs-on: ubuntu-latest
   steps:
-   -name: Checkout repository
-   uses: actions/checkout@v4
+  -name: Checkout repository
+  uses: actions/checkout@v4
 
-   -name: Check required project files
-   run: |
+  -name: Check required project files
+  run: |
       for file in Dockerfile docker-compose.yml index.html check_web.sh backup_lab.sh; do
         test -f "$file" || { echo "Missing required file: $file"; exit 1; }
       done
