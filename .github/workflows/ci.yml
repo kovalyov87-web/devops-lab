@@ -17,12 +17,12 @@ uses: actions/checkout@v4
 run: |
       for file in Dockerfile docker-compose.yml index.html check_web.sh backup_lab.sh; do
         test -f "$file" || { echo "Missing required file: $file"; exit 1; }
-      done
+done
 
-  -name: Validate shell scripts syntax
+-name: Validate shell scripts syntax
 run: |
      bash -n check_web.sh backup_lab.sh
 
-  -name: Validate docker-compose configuration
-  run: |
+-name: Validate docker-compose configuration
+run: |
      HOST_PORT=8082 APP_VERSION=4.0 docker-compose config -q
