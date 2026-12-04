@@ -14,15 +14,15 @@ jobs:
    uses: actions/checkout@v4
 
    -name: Check required project files
-    run: |
+   run: |
       for file in Dockerfile docker-compose.yml index.html check_web.sh backup_lab.sh; do
         test -f "$file" || { echo "Missing required file: $file"; exit 1; }
       done
 
   -name: Validate shell scripts syntax
-   run: |
+  run: |
      bash -n check_web.sh backup_lab.sh
 
   -name: Validate docker-compose configuration
-   run: |
+  run: |
      HOST_PORT=8082 APP_VERSION=4.0 docker-compose config -q
