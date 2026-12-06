@@ -1,0 +1,31 @@
+- name: Verify custom-nginx lab
+  hosts: local
+  gather_facts: false
+  tasks:
+  - name: Ensure custom-nginx is running
+    ansible.builtin.shell: docker ps --filter name=custom-nginx --filter status=running -q | grep -q . || docker run -d --name custom-nginx --retart unless-stopped -p 8082:80 my-devops-nginx:v4.0
+    register: ensure_out
+    changed_when: ensure_out.rc == 0 and ensure_out.stdout != ""
+  - name: Check container
+    ansible.builtin.shell: docker ps -a | grep custom-nginx
+    register: container_out
+    changed_when: false
+  - name: Print container status
+    ansible.builtin.debug:
+      msg: '{{ container_out.stdout_lines }}'
+    when: container_out.stdout != ""
+  - name: Run check_web.sh
+    ansible.builtin.command: /home/lehaha12/devops-lab/check_web.sh
+    register: web_out
+    changed_when: false
+  - name: Print check_web.sh output
+    ansible.builtin.debug:
+      msg: '{{ web_out.stdout_lines }}'
+  - name: Run backup_lab.sh
+    ansible.builtin.command: /home/lehaha12/devops-lab/backup_lab.sh
+    register: backup_out
+    changed_when: backup_out.rc == 0
+  - name: Print backup_lab.sh output
+    ansible.builtin.debug:
+      msg: "{{ backup_out.stdout_lines }}"
+    when: backup_out.stdout_lines | length > 0
