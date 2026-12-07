@@ -1,5 +1,5 @@
 - name: Verify custom-nginx lab
-  hosts: local
+  hosts: localhost
   gather_facts: false
   tasks:
   - name: Ensure custom-nginx is running
