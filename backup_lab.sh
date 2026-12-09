@@ -1,18 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJECT_DIR="$HOME/devops-lab"
-BACKUP_DIR="$HOME/backup"
-TIMESTAMP="$(date -u +%Y%m%d_%H%M%S)"
-ARCHIVE_NAME="devops-lab_${TIMESTAMP}.tar.gz"
+LAB_DIR="/home/lehaha12/devops-lab"
+BACKUP_DIR="/home/lehaha12/backup/devops-lab"
+RETENTION_COUNT=7
+TIMESTAMP="$(date +%Y%m%d_%H%M%S)"
+ARCHIVE_PATH="${BACKUP_DIR}/devops-lab_${TIMESTAMP}.tar.gz"
 
-mkdir -p "$BACKUP_DIR"
+mkdir -p "${BACKUP_DIR}"
 
-tar -czf "${BACKUP_DIR}/${ARCHIVE_NAME}" \
- --exclude='.git' \
- --exclude='*.log' \
- -C "$HOME" "$(basename "$PROJECT_DIR")"
+tar -czf "${ARCHIVE_PATH}" -C "$(dirname "${LAB_DIR}")" "$(basename "${LAB_DIR}")"
 
-find "$BACKUP_DIR" -name "devops-lab_*.tar.gz" -mtime +7 -delete
+echo "[OK] Backup created: ${ARCHIVE_PATH}"
 
-echo "[OK] Backup created: ${BACKUP_DIR}/${ARCHIVE_NAME}"
+#
+ls -1t "${BACKUP_DIR}"/devops-lab_*.tar.gz 2>/dev/null | tail -n +$((RETENTION_COUNT +1)) | xargs -r rm -f

@@ -1,0 +1,10 @@
+[Unit]
+Description=Run devops-web-check every minute
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=1min
+AccuracySec=5s
+Unit=devops-web-check.service
+
+[WantedBy=timers.target]

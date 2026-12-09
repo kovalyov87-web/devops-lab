@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily backup of devops-lab
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+Unit=devops-lab-backup.service
+
+[Install]
+WantedBy=timers.target
+

@@ -1,0 +1,7 @@
+[Unit]
+Description=Backup devops-lab directory
+
+[Service]
+Type=oneshot
+User=lehaha12
+ExecStart=/home/lehaha12/devops-lab/backup_lab.sh
