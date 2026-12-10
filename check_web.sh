@@ -50,7 +50,7 @@ if [ "$CODE" != "200" ]; then
  handle_fail "[ALERT] Port ${PORT} is not returning 200"
  exit 1
 fi
-if ! printf '%s' "$HTML" | grep -qi "devops\nginx"; then
+if ! printf '%s' "$HTML" | grep -qi "DevOps Lab"; then
  handle_fail "[ALERT] Unexpected response body on port ${PORT}"
  exit 1
 fi
